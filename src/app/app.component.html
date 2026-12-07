@@ -1,0 +1,30 @@
+<ion-app>
+  <ion-menu contentId="principal" [disabled]="!auth.estaAutenticado()">
+    <ion-header>
+      <ion-toolbar color="primary">
+        <ion-title>Menú ITSAL</ion-title>
+      </ion-toolbar>
+    </ion-header>
+    <ion-content>
+      <ion-list>
+        @for (opcion of opciones; track opcion.url) {
+          <ion-menu-toggle [autoHide]="false">
+            <ion-item [routerLink]="opcion.url" routerLinkActive="selected" routerDirection="root" lines="none">
+              <ion-icon slot="start" [name]="opcion.icono"></ion-icon>
+              <ion-label>{{ opcion.titulo }}</ion-label>
+            </ion-item>
+          </ion-menu-toggle>
+        }
+
+        <ion-menu-toggle [autoHide]="false">
+          <ion-item button lines="none" (click)="cerrarSesion()">
+            <ion-icon slot="start" name="log-out-outline" color="danger"></ion-icon>
+            <ion-label color="danger">Cerrar sesión</ion-label>
+          </ion-item>
+        </ion-menu-toggle>
+      </ion-list>
+    </ion-content>
+  </ion-menu>
+
+  <ion-router-outlet id="principal"></ion-router-outlet>
+</ion-app>

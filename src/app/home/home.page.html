@@ -1,0 +1,83 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Extraescolares ITSAL</ion-title>
+    <ion-buttons slot="end">
+      <ion-button fill="clear" (click)="cerrarSesion()">Salir</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="dashboard-wrapper">
+
+    <!-- Tarjeta superior de bienvenida -->
+    <ion-card class="hero-card">
+      <ion-card-content>
+        <span class="hero-pill">Panel Administrativo · ITSAL</span>
+        <h1>Bienvenido, Coordinador Extraescolares</h1>
+        <p>Selecciona un módulo para gestionar actividades, constancias o comunicados.</p>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Cuadrícula 2x2 de módulos -->
+    <div class="modules-grid">
+
+      <ion-card button routerLink="/talleres" class="module-card">
+        <ion-card-content>
+          <div class="module-top">
+            <div class="icon-box">
+              <ion-icon name="school-outline"></ion-icon>
+            </div>
+            <span class="rel-tag">Grupos</span>
+          </div>
+          <h2>Talleres</h2>
+          <p>Oferta de talleres e inscripciones de alumnos.</p>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card button routerLink="/constancias" class="module-card">
+        <ion-card-content>
+          <div class="module-top">
+            <div class="icon-box">
+              <ion-icon name="ribbon-outline"></ion-icon>
+            </div>
+            <span class="rel-tag">Créditos</span>
+          </div>
+          <h2>Constancias</h2>
+          <p>Liberación única de crédito complementario.</p>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card button routerLink="/avisos" class="module-card">
+        <ion-card-content>
+          <div class="module-top">
+            <div class="icon-box">
+              <ion-icon name="megaphone-outline"></ion-icon>
+            </div>
+            <span class="rel-tag">Tablero</span>
+          </div>
+          <h2>Avisos</h2>
+          <p>Publicación de comunicados oficiales.</p>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card button routerLink="/alumnos" class="module-card">
+        <ion-card-content>
+          <div class="module-top">
+            <div class="icon-box">
+              <ion-icon name="people-outline"></ion-icon>
+            </div>
+            <span class="rel-tag">Padrón</span>
+          </div>
+          <h2>Alumnos e Instructores</h2>
+          <p>Alta y consulta del directorio escolar.</p>
+        </ion-card-content>
+      </ion-card>
+
+    </div>
+
+  </div>
+</ion-content>

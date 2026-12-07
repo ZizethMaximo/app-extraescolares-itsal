@@ -1,0 +1,30 @@
+:root {
+  /* Tono Lila / Morado principal (Modo Claro) */
+  --ion-color-primary: #8b5cf6;
+  --ion-color-primary-rgb: 139, 92, 246;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #7a51d8;
+  --ion-color-primary-tint: #976cf7;
+}
+
+/* Mantiene el tono Lila pastel brillante cuando el teléfono o navegador usa Modo Oscuro */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ion-color-primary: #a78bfa;
+    --ion-color-primary-rgb: 167, 139, 250;
+    --ion-color-primary-contrast: #1e1b2e;
+    --ion-color-primary-contrast-rgb: 30, 27, 46;
+    --ion-color-primary-shade: #937adc;
+    --ion-color-primary-tint: #b097fb;
+  }
+}
+
+.ion-palette-dark {
+  --ion-color-primary: #a78bfa;
+  --ion-color-primary-rgb: 167, 139, 250;
+  --ion-color-primary-contrast: #1e1b2e;
+  --ion-color-primary-contrast-rgb: 30, 27, 46;
+  --ion-color-primary-shade: #937adc;
+  --ion-color-primary-tint: #b097fb;
+}

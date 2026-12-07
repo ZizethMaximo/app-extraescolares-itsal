@@ -1,0 +1,105 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Constancias de Crédito</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div style="max-width: 640px; margin: 0 auto;">
+
+    <!-- Formulario para emitir o editar Constancia -->
+    <ion-card>
+      <ion-card-header>
+        <ion-card-subtitle>Acreditación de actividad complementaria</ion-card-subtitle>
+        <ion-card-title>{{ editandoConstanciaId() ? 'Editar Constancia' : 'Emitir Constancia de Liberación' }}</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-item>
+          <ion-input
+            label="Folio oficial"
+            labelPlacement="floating"
+            placeholder="Ej. ITSAL-EXT-2026-002"
+            [(ngModel)]="nuevaConstancia.folio">
+          </ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-input
+            label="Fecha de emisión"
+            type="date"
+            labelPlacement="stacked"
+            [(ngModel)]="nuevaConstancia.fecha_emision">
+          </ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-select label="Nivel de desempeño" labelPlacement="floating" [(ngModel)]="nuevaConstancia.desempeno">
+            <ion-select-option value="Excelente">Excelente</ion-select-option>
+            <ion-select-option value="Notable">Notable</ion-select-option>
+            <ion-select-option value="Bueno">Bueno</ion-select-option>
+            <ion-select-option value="Suficiente">Suficiente</ion-select-option>
+          </ion-select>
+        </ion-item>
+
+        <ion-item>
+          <ion-select
+            label="Alumno beneficiario"
+            labelPlacement="floating"
+            [disabled]="editandoConstanciaId() !== null"
+            [(ngModel)]="nuevaConstancia.alumno_id">
+            @for (al of alumnos(); track al.id) {
+              <ion-select-option [value]="al.id">
+                {{ al.numero_control }} - {{ al.nombre }} {{ al.constancia_credito ? '[Ya liberado]' : '[Pendiente]' }}
+              </ion-select-option>
+            }
+          </ion-select>
+        </ion-item>
+
+        <ion-button expand="block" class="ion-margin-top" (click)="guardarConstancia()">
+          {{ editandoConstanciaId() ? 'Guardar Cambios' : 'Emitir Constancia' }}
+        </ion-button>
+
+        @if (editandoConstanciaId()) {
+          <ion-button expand="block" fill="outline" color="medium" class="ion-margin-top" (click)="cancelarEdicionConstancia()">
+            Cancelar Edición
+          </ion-button>
+        }
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Listado de Constancias Emitidas -->
+    <ion-list lines="none">
+      @for (c of constancias(); track c.id) {
+        <ion-card>
+          <ion-card-header>
+            <ion-card-subtitle>Folio: {{ c.folio }} &bull; Emitida: {{ c.fecha_emision }}</ion-card-subtitle>
+            <ion-card-title>{{ c.alumno?.nombre }}</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            <p><strong>No. Control:</strong> {{ c.alumno?.numero_control }} &bull; {{ c.alumno?.carrera }}</p>
+
+            <div class="ion-margin-top" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+              <ion-badge color="success">Desempeño: {{ c.desempeno }}</ion-badge>
+
+              <div>
+                <ion-button fill="clear" color="primary" size="small" (click)="editarConstancia(c)">
+                  <ion-icon slot="start" name="create-outline"></ion-icon>
+                  Editar
+                </ion-button>
+
+                <ion-button fill="clear" color="danger" size="small" (click)="confirmarEliminarConstancia(c)">
+                  <ion-icon slot="start" name="trash-outline"></ion-icon>
+                  Revocar
+                </ion-button>
+              </div>
+            </div>
+          </ion-card-content>
+        </ion-card>
+      }
+    </ion-list>
+
+  </div>
+</ion-content>

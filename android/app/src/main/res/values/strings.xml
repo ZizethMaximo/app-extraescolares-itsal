@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Extraescolares ITSAL</string>
+    <string name="title_activity_main">Extraescolares ITSAL</string>
+    <string name="package_name">mx.tecnm.salinacruz.extraescolares</string>
+    <string name="custom_url_scheme">mx.tecnm.salinacruz.extraescolares</string>
+</resources>

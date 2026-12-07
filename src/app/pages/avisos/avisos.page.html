@@ -1,0 +1,90 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Avisos y Comunicados</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div style="max-width: 640px; margin: 0 auto;">
+
+    <!-- Formulario para publicar o editar Aviso -->
+    <ion-card>
+      <ion-card-header>
+        <ion-card-subtitle>Comunicado oficial de coordinación</ion-card-subtitle>
+        <ion-card-title>{{ editandoAvisoId() ? 'Editar Aviso' : 'Publicar Nuevo Aviso' }}</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-item>
+          <ion-input
+            label="Título del comunicado"
+            labelPlacement="floating"
+            placeholder="Ej. Entrega de constancias semestre 2026-2"
+            [(ngModel)]="nuevoAviso.titulo">
+          </ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-textarea
+            label="Contenido del mensaje"
+            labelPlacement="floating"
+            rows="3"
+            placeholder="Escribe los detalles, fechas o lugar..."
+            [(ngModel)]="nuevoAviso.mensaje">
+          </ion-textarea>
+        </ion-item>
+
+        <ion-item lines="none">
+          <ion-toggle [(ngModel)]="nuevoAviso.importante" color="danger">
+            Marcar como aviso urgente
+          </ion-toggle>
+        </ion-item>
+
+        <ion-button expand="block" class="ion-margin-top" (click)="publicarAviso()">
+          {{ editandoAvisoId() ? 'Guardar Cambios' : 'Publicar Aviso' }}
+        </ion-button>
+
+        @if (editandoAvisoId()) {
+          <ion-button expand="block" fill="outline" color="medium" class="ion-margin-top" (click)="cancelarEdicionAviso()">
+            Cancelar Edición
+          </ion-button>
+        }
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Tablero de Avisos Publicados -->
+    <ion-list lines="none">
+      @for (av of avisos(); track av.id) {
+        <ion-card>
+          <ion-card-header>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <ion-card-subtitle>Publicado por: {{ av.coordinador?.name || av.user?.name || 'Coordinador' }}</ion-card-subtitle>
+              <ion-badge [color]="av.importante ? 'danger' : 'primary'">
+                {{ av.importante ? 'Urgente' : 'Normal' }}
+              </ion-badge>
+            </div>
+            <ion-card-title class="ion-margin-top">{{ av.titulo }}</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            <p style="white-space: pre-line;">{{ av.mensaje }}</p>
+
+            <div class="ion-text-right ion-margin-top">
+              <ion-button fill="clear" color="primary" size="small" (click)="editarAviso(av)">
+                <ion-icon slot="start" name="create-outline"></ion-icon>
+                Editar
+              </ion-button>
+
+              <ion-button fill="clear" color="danger" size="small" (click)="confirmarEliminarAviso(av)">
+                <ion-icon slot="start" name="trash-outline"></ion-icon>
+                Eliminar
+              </ion-button>
+            </div>
+          </ion-card-content>
+        </ion-card>
+      }
+    </ion-list>
+
+  </div>
+</ion-content>

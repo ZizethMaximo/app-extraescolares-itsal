@@ -1,0 +1,7 @@
+{
+  "name": "appExtraescolares",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

@@ -1,0 +1,180 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Talleres Extraescolares</ion-title>
+  </ion-toolbar>
+
+  <ion-toolbar>
+    <ion-segment [(ngModel)]="vista">
+      <ion-segment-button value="oferta">
+        <ion-label>Grupos ({{ talleres().length }})</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="nuevo">
+        <ion-label>{{ editandoTallerId() ? 'Editar Taller' : '+ Nuevo Taller' }}</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div style="max-width: 640px; margin: 0 auto;">
+
+    <!-- ================= SUB-VISTA 1: INSCRIPCIONES Y LISTADO DE GRUPOS ================= -->
+    @if (vista === 'oferta') {
+      <ion-card>
+        <ion-card-header>
+          <ion-card-subtitle>Asignación de estudiantes a grupos</ion-card-subtitle>
+          <ion-card-title>Inscribir Alumno a Taller</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <ion-item>
+            <ion-select label="Taller" labelPlacement="floating" [(ngModel)]="inscripcion.taller_id">
+              @for (t of talleres(); track t.id) {
+                <ion-select-option [value]="t.id">{{ t.nombre }} ({{ t.categoria }})</ion-select-option>
+              }
+            </ion-select>
+          </ion-item>
+
+          <ion-item>
+            <ion-select label="Alumno" labelPlacement="floating" [(ngModel)]="inscripcion.alumno_id">
+              @for (a of alumnos(); track a.id) {
+                <ion-select-option [value]="a.id">{{ a.numero_control }} - {{ a.nombre }}</ion-select-option>
+              }
+            </ion-select>
+          </ion-item>
+
+          <ion-item>
+            <ion-input
+              label="Periodo escolar"
+              labelPlacement="floating"
+              placeholder="Ej. 2026-2"
+              [(ngModel)]="inscripcion.periodo">
+            </ion-input>
+          </ion-item>
+
+          <ion-button expand="block" color="success" class="ion-margin-top" (click)="inscribirAlumno()">
+            Inscribir Alumno
+          </ion-button>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-list lines="none">
+        @for (taller of talleres(); track taller.id) {
+          <ion-card>
+            <ion-card-header>
+              <ion-card-subtitle>{{ taller.categoria }} &bull; {{ taller.horario }}</ion-card-subtitle>
+              <ion-card-title>{{ taller.nombre }}</ion-card-title>
+            </ion-card-header>
+            <ion-card-content>
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <p><strong>Instructor:</strong> {{ taller.instructor?.nombre }}</p>
+                <ion-badge color="primary">
+                  {{ taller.alumnos?.length || 0 }} / {{ taller.cupo_maximo }} lugares
+                </ion-badge>
+              </div>
+
+              <p class="ion-margin-top"><strong>Alumnos inscritos:</strong></p>
+
+              @if (taller.alumnos && taller.alumnos.length > 0) {
+                <div class="ion-padding-top">
+                  @for (al of taller.alumnos; track al.id) {
+                    <ion-chip color="secondary" (click)="confirmarBajaAlumno(taller, al)">
+                      <ion-label>{{ al.nombre }} ({{ al.pivot?.periodo }})</ion-label>
+                      <ion-icon name="close-circle"></ion-icon>
+                    </ion-chip>
+                  }
+                </div>
+                <p><small>Toca un alumno para darlo de baja del taller.</small></p>
+              } @else {
+                <ion-text color="medium"><p>Aún no hay alumnos inscritos en este grupo.</p></ion-text>
+              }
+
+              <div class="ion-text-right ion-margin-top">
+                <ion-button fill="clear" color="primary" size="small" (click)="editarTaller(taller)">
+                  <ion-icon slot="start" name="create-outline"></ion-icon>
+                  Editar
+                </ion-button>
+
+                <ion-button fill="clear" color="danger" size="small" (click)="confirmarEliminarTaller(taller)">
+                  <ion-icon slot="start" name="trash-outline"></ion-icon>
+                  Eliminar Taller
+                </ion-button>
+              </div>
+            </ion-card-content>
+          </ion-card>
+        }
+      </ion-list>
+    }
+
+    <!-- ================= SUB-VISTA 2: CREAR O EDITAR TALLER ================= -->
+    @if (vista === 'nuevo') {
+      <ion-card>
+        <ion-card-header>
+          <ion-card-subtitle>Registro de actividad extracurricular</ion-card-subtitle>
+          <ion-card-title>{{ editandoTallerId() ? 'Editar Taller' : 'Registrar Nuevo Taller' }}</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <ion-item>
+            <ion-input
+              label="Nombre del taller"
+              labelPlacement="floating"
+              placeholder="Ej. Banda de Guerra"
+              [(ngModel)]="nuevoTaller.nombre">
+            </ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-select label="Categoría" labelPlacement="floating" [(ngModel)]="nuevoTaller.categoria">
+              <ion-select-option value="Deportivo">Deportivo</ion-select-option>
+              <ion-select-option value="Cultural">Cultural</ion-select-option>
+              <ion-select-option value="Civico">Cívico</ion-select-option>
+            </ion-select>
+          </ion-item>
+
+          <ion-item>
+            <ion-input
+              label="Horario"
+              labelPlacement="floating"
+              placeholder="Ej. Lunes y Viernes 15:00 - 17:00"
+              [(ngModel)]="nuevoTaller.horario">
+            </ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-input
+              label="Cupo máximo (1 - 100)"
+              type="number"
+              min="1"
+              max="100"
+              labelPlacement="floating"
+              [(ngModel)]="nuevoTaller.cupo_maximo">
+            </ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-select label="Instructor titular" labelPlacement="floating" [(ngModel)]="nuevoTaller.instructor_id">
+              @for (inst of instructores(); track inst.id) {
+                <ion-select-option [value]="inst.id">
+                  {{ inst.nombre }} ({{ inst.especialidad }})
+                </ion-select-option>
+              }
+            </ion-select>
+          </ion-item>
+
+          <ion-button expand="block" class="ion-margin-top" (click)="guardarTaller()">
+            {{ editandoTallerId() ? 'Guardar Cambios' : 'Guardar Taller' }}
+          </ion-button>
+
+          @if (editandoTallerId()) {
+            <ion-button expand="block" fill="outline" color="medium" class="ion-margin-top" (click)="cancelarEdicionTaller()">
+              Cancelar Edición
+            </ion-button>
+          }
+        </ion-card-content>
+      </ion-card>
+    }
+
+  </div>
+</ion-content>

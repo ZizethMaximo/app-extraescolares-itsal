@@ -1,0 +1,110 @@
+.dashboard-wrapper {
+  max-width: 760px;
+  margin: 0 auto;
+  padding-top: 8px;
+}
+
+/* Tarjeta superior de bienvenida */
+.hero-card {
+  margin: 0 0 20px 0;
+  border-radius: 18px;
+  border-left: 5px solid var(--ion-color-primary);
+  background: linear-gradient(
+    135deg,
+    rgba(var(--ion-color-primary-rgb), 0.16) 0%,
+    rgba(var(--ion-color-primary-rgb), 0.04) 100%
+  );
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+
+  .hero-pill {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ion-color-primary);
+    background: rgba(var(--ion-color-primary-rgb), 0.18);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+
+  h1 {
+    margin: 0 0 6px 0;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--ion-text-color);
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.92rem;
+    opacity: 0.8;
+  }
+}
+
+/* Cuadrícula responsiva: 2 columnas en pantalla amplia/tablet, 1 o 2 en móvil */
+.modules-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+/* Tarjetas de cada módulo */
+.module-card {
+  margin: 0;
+  border-radius: 16px;
+  border: 1px solid rgba(var(--ion-color-primary-rgb), 0.22);
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    border-color: var(--ion-color-primary);
+    box-shadow: 0 8px 20px rgba(var(--ion-color-primary-rgb), 0.2);
+  }
+
+  .module-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+
+  .icon-box {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(var(--ion-color-primary-rgb), 0.18);
+    color: var(--ion-color-primary);
+
+    ion-icon {
+      font-size: 24px;
+    }
+  }
+
+  .rel-tag {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--ion-color-primary);
+    background: rgba(var(--ion-color-primary-rgb), 0.12);
+    padding: 3px 9px;
+    border-radius: 8px;
+  }
+
+  h2 {
+    margin: 0 0 4px 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--ion-text-color);
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.35;
+    opacity: 0.78;
+  }
+}

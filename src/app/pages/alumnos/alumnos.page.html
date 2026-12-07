@@ -1,0 +1,191 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Alumnos e Instructores</ion-title>
+  </ion-toolbar>
+
+  <ion-toolbar>
+    <ion-segment [(ngModel)]="vista">
+      <ion-segment-button value="alumnos">
+        <ion-label>Alumnos ({{ alumnos().length }})</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="instructores">
+        <ion-label>Instructores ({{ instructores().length }})</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div style="max-width: 640px; margin: 0 auto;">
+
+    <!-- ================= SECCIÓN ALUMNOS ================= -->
+    @if (vista === 'alumnos') {
+      <ion-card>
+        <ion-card-header>
+          <ion-card-subtitle>Alta en el padrón</ion-card-subtitle>
+          <ion-card-title>{{ editandoAlumnoId() ? 'Editar Alumno' : 'Nuevo Alumno' }}</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <ion-item>
+            <ion-input
+              label="Número de control"
+              labelPlacement="floating"
+              placeholder="Ej. 231020105"
+              [(ngModel)]="nuevoAlumno.numero_control">
+            </ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-input
+              label="Nombre completo"
+              labelPlacement="floating"
+              [(ngModel)]="nuevoAlumno.nombre">
+            </ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-input
+              label="Carrera"
+              labelPlacement="floating"
+              placeholder="Ej. Ingeniería en TIC"
+              [(ngModel)]="nuevoAlumno.carrera">
+            </ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-input
+              label="Semestre (1 - 14)"
+              type="number"
+              min="1"
+              max="14"
+              labelPlacement="floating"
+              [(ngModel)]="nuevoAlumno.semestre">
+            </ion-input>
+          </ion-item>
+
+          <ion-button expand="block" class="ion-margin-top" (click)="guardarAlumno()">
+            {{ editandoAlumnoId() ? 'Guardar Cambios' : 'Registrar Alumno' }}
+          </ion-button>
+
+          @if (editandoAlumnoId()) {
+            <ion-button expand="block" fill="outline" color="medium" class="ion-margin-top" (click)="cancelarEdicionAlumno()">
+              Cancelar Edición
+            </ion-button>
+          }
+        </ion-card-content>
+      </ion-card>
+
+      <ion-list lines="none">
+        @for (al of alumnos(); track al.id) {
+          <ion-card>
+            <ion-card-header>
+              <ion-card-subtitle>No. Control: {{ al.numero_control }}</ion-card-subtitle>
+              <ion-card-title>{{ al.nombre }}</ion-card-title>
+            </ion-card-header>
+            <ion-card-content>
+              <p>{{ al.carrera }} &bull; {{ al.semestre }}° Semestre</p>
+              <div class="ion-margin-top" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+                @if (al.constancia_credito) {
+                  <ion-badge color="success">Crédito liberado ({{ al.constancia_credito.folio }})</ion-badge>
+                } @else {
+                  <ion-badge color="warning">Crédito pendiente</ion-badge>
+                }
+
+                <div>
+                  <ion-button fill="clear" color="primary" size="small" (click)="editarAlumno(al)">
+                    <ion-icon slot="start" name="create-outline"></ion-icon>
+                    Editar
+                  </ion-button>
+
+                  <ion-button fill="clear" color="danger" size="small" (click)="confirmarEliminarAlumno(al)">
+                    <ion-icon slot="start" name="trash-outline"></ion-icon>
+                    Eliminar
+                  </ion-button>
+                </div>
+              </div>
+            </ion-card-content>
+          </ion-card>
+        }
+      </ion-list>
+    }
+
+    <!-- ================= SECCIÓN INSTRUCTORES ================= -->
+    @if (vista === 'instructores') {
+      <ion-card>
+        <ion-card-header>
+          <ion-card-subtitle>Alta docente / deportiva</ion-card-subtitle>
+          <ion-card-title>{{ editandoInstructorId() ? 'Editar Instructor' : 'Nuevo Instructor' }}</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <ion-item>
+            <ion-input
+              label="Nombre completo"
+              labelPlacement="floating"
+              placeholder="Ej. Profr. Luis Morales"
+              [(ngModel)]="nuevoInstructor.nombre">
+            </ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-input
+              label="Especialidad"
+              labelPlacement="floating"
+              placeholder="Ej. Ajedrez, Atletismo, Música"
+              [(ngModel)]="nuevoInstructor.especialidad">
+            </ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-input
+              label="Teléfono (opcional)"
+              labelPlacement="floating"
+              [(ngModel)]="nuevoInstructor.telefono">
+            </ion-input>
+          </ion-item>
+
+          <ion-button expand="block" class="ion-margin-top" (click)="guardarInstructor()">
+            {{ editandoInstructorId() ? 'Guardar Cambios' : 'Guardar Instructor' }}
+          </ion-button>
+
+          @if (editandoInstructorId()) {
+            <ion-button expand="block" fill="outline" color="medium" class="ion-margin-top" (click)="cancelarEdicionInstructor()">
+              Cancelar Edición
+            </ion-button>
+          }
+        </ion-card-content>
+      </ion-card>
+
+      <ion-list lines="none">
+        @for (inst of instructores(); track inst.id) {
+          <ion-card>
+            <ion-card-header>
+              <ion-card-subtitle>{{ inst.especialidad }}</ion-card-subtitle>
+              <ion-card-title>{{ inst.nombre }}</ion-card-title>
+            </ion-card-header>
+            <ion-card-content>
+              <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+                <p>Teléfono: {{ inst.telefono || 'No registrado' }}</p>
+
+                <div>
+                  <ion-button fill="clear" color="primary" size="small" (click)="editarInstructor(inst)">
+                    <ion-icon slot="start" name="create-outline"></ion-icon>
+                    Editar
+                  </ion-button>
+
+                  <ion-button fill="clear" color="danger" size="small" (click)="confirmarEliminarInstructor(inst)">
+                    <ion-icon slot="start" name="trash-outline"></ion-icon>
+                    Eliminar
+                  </ion-button>
+                </div>
+              </div>
+            </ion-card-content>
+          </ion-card>
+        }
+      </ion-list>
+    }
+
+  </div>
+</ion-content>
